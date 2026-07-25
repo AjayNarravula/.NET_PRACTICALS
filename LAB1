@@ -1,0 +1,210 @@
+using System;
+
+
+namespace lab1prac
+{
+    public class stream
+    {
+        public int branch {  get; set; }
+        public void select() 
+        {
+            Console.WriteLine("To select BTECH Enter 1 ");
+            Console.WriteLine("To select MTECH Enter 2 ");
+            Console.WriteLine("To select MBA Enter 3 ");
+            Console.WriteLine("Select the stream:");
+            branch=Convert.ToInt32(Console.ReadLine());
+
+        }
+        public void print() 
+        {
+            if (branch == 1)
+            {
+                Console.WriteLine("Stream = BTECH");
+            }
+            else if (branch == 2)
+            {
+                Console.WriteLine("Stream = MTECH");
+            }
+            else if (branch == 3) 
+            {
+                Console.WriteLine("Stream = MBA") ;
+            }
+            else
+            {
+                Console.WriteLine("INVALID SELECTION");
+            }
+          
+        }
+
+    }
+    public class Fatherdeatils
+    {
+
+        private string fathername;
+        private int fatherno;
+        private string foccupation;
+
+
+        public Fatherdeatils(string fathername, int fatherno, string foccupation)
+        {
+            this.fathername = fathername;
+            this.fatherno = fatherno;
+            this.foccupation = foccupation;
+
+        }
+
+        public void Print()
+        {
+            Console.WriteLine("------Father Details------");
+            Console.WriteLine("Father Name : " + fathername);
+            Console.WriteLine("Mobile No   : " + fatherno);
+            Console.WriteLine("Occupation  : " + foccupation);
+        }
+
+    }
+    public class Motherdetils
+    {
+        public string Mothername { get; set; }
+        public int Motherno { get; set; }
+        public string Moccupation { get; set; }
+
+        public void Print()
+        {
+            Console.WriteLine("------Mother Details------");
+            Console.WriteLine("Mother Name : " + Mothername);
+            Console.WriteLine("Mobile No   : " + Motherno);
+            Console.WriteLine("Occupation  : " + Moccupation);
+        }
+
+        public Motherdetils(string mothername, int motherno, string moccupation)
+        {
+            Mothername = mothername;
+            Motherno = motherno;
+            Moccupation = moccupation;
+
+        }
+
+    }
+    public class Studentdeatils
+    {
+        public string Studentname { get; set; }
+        public int Studentage { get; set; }
+        public int Studentid { get; set; }
+        public string Studentdob { get; set; }
+        public string Flatno { get; set; }
+        public string Area { get; set; }
+        public string City { get; set; }
+
+        public int Marks {  get; set; }
+        public double percentage {  get; set; }
+       
+
+        public Fatherdeatils fatherdeatils { get; set; }
+        public Motherdetils motherdeatils { get; set; }
+
+        public Studentdeatils(string studentname, int studentage,string studentdob, string flatno, string area, string city,int marks,double Percentage)
+        {
+            Studentname = studentname;
+            Studentage = studentage;
+            Studentdob = studentdob;
+            Flatno = flatno;
+            Area = area;
+            City = city;
+            Marks = marks;
+            percentage = Percentage;
+
+            
+        }
+
+    }
+    public class StudentDemo
+    {
+        public Studentdeatils student;
+        stream str=new stream();
+        public void CreateStudent()
+        {
+            Console.Write("------Student Details------");
+            Console.Write("Enter Name:");
+            string name = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter Age:");
+            int age = Convert.ToInt32((Console.ReadLine()));
+            Console.Write("Enter StudentDOB (DD-MM-YYYY):");
+            string dob = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter House No:");
+            string flatno = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter Area Name:");
+            string area = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter City:");
+            string city = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter 10th marks:");
+            int marks = Convert.ToInt32((Console.ReadLine()));
+            Console.Write("Enter 12th MPC percentage:");
+            double Percentage = Convert.ToDouble((Console.ReadLine()));
+            student = new Studentdeatils(name, age, dob, flatno, area, city , marks , Percentage );
+            str.select();
+            student.fatherdeatils = parentsdetails.AddfatherDetail();
+            student.motherdeatils = parentsdetails.AddmotherDetails();
+
+
+        }
+
+        public void display()
+        {
+            Console.WriteLine("------Student Details------");
+            Console.WriteLine("Name:" + student.Studentname);
+            Console.WriteLine("Age:" + student.Studentage);
+            Console.WriteLine("Dob:" + student.Studentdob);
+            Console.WriteLine("Age:" + student.Flatno);
+            Console.WriteLine("Id:" + student.Area);
+            Console.WriteLine("Dob:" + student.City);
+            str.print();
+            student.fatherdeatils.Print();
+            student.motherdeatils.Print();
+
+        }
+
+    }
+    public class parentsdetails
+
+    {
+
+
+        public static Fatherdeatils AddfatherDetail()
+        {
+            Console.Write("Enter Father Name:");
+            string fathername = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter Father Phonenumber:");
+            int fatherno = Convert.ToInt32((Console.ReadLine()));
+            Console.Write("Enter occupation:");
+            string foccupation = Convert.ToString((Console.ReadLine()));
+            var fa = new Fatherdeatils(fathername, fatherno, foccupation);
+            return fa;
+
+        }
+        public static Motherdetils AddmotherDetails()
+        {
+            Console.Write("Enter Mother Name:");
+            string mothername = Convert.ToString((Console.ReadLine()));
+            Console.Write("Enter Father Phonenumber:");
+            int motherno = Convert.ToInt32((Console.ReadLine()));
+            Console.Write("Enter occupation:");
+            string moccupation = Convert.ToString((Console.ReadLine()));
+            var mo = new Motherdetils(mothername, motherno, moccupation);
+            return mo;
+
+        }
+
+    }
+
+    
+    internal class Program
+    {
+        public static void Main(string[] args)
+        {
+            StudentDemo s1= new StudentDemo();
+            s1.CreateStudent();
+            s1.display();
+
+        }
+    }
+}
