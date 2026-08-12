@@ -1,0 +1,168 @@
+using System;
+
+
+namespace Lab_3
+{
+    class Expense
+    {
+        public string[] names = new string[10];
+        public double[] amounts = new double[10];
+        public int count = 0;
+
+        // Add Expense
+        public void AddExpense()
+        {
+            try
+            {
+                if (count >= 10)
+                    Console.WriteLine("Expense limit reached");
+
+                Console.Write("Enter expense name: ");
+                names[count] = Console.ReadLine();
+
+                Console.Write("Enter amount: ");
+                amounts[count] = Convert.ToDouble(Console.ReadLine());
+
+                if (amounts[count] <= 0)
+                    Console.WriteLine("Amount must be greater than 0");
+
+                count++;
+
+                Console.WriteLine("Expense added successfully");
+            }
+            
+            catch (Exception e)
+            {
+                Console.WriteLine("Error: " + e.Message);
+            }
+        }
+
+        // Delete Expense
+        public void DeleteExpense()
+        {
+            try
+            {
+                if (count == 0)
+                    Console.WriteLine("No expenses available");
+
+                DisplayExpense();
+
+                Console.Write("Enter expense number to delete: ");
+                int number = Convert.ToInt32(Console.ReadLine());
+
+                if (number < 1 || number > count)
+                    Console.WriteLine("Invalid expense number");
+
+                for (int i = number - 1; i < count - 1; i++)
+                {
+                    names[i] = names[i + 1];
+                    amounts[i] = amounts[i + 1];
+                }
+
+                count--;
+
+                Console.WriteLine("Expense deleted successfully");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error: " + e.Message);
+            }
+        }
+
+        // Display Expenses
+        public void DisplayExpense()
+        {
+            Console.WriteLine("\n--- Expenses ---");
+
+            if (count == 0)
+            {
+                Console.WriteLine("No expenses available");
+                return;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine(
+                    (i + 1) + " " + names[i] + " - " + amounts[i]
+                );
+            }
+        }
+
+        // Calculate Total Expenses
+        public double GetTotalExpense()
+        {
+            double total = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                total = total + amounts[i];
+            }
+
+            return total;
+        }
+    }
+
+    class Program
+    {
+        public static void Main(string[] args)
+        {
+            Expense expense = new Expense();
+
+            Console.Write("Enter your salary: ");
+            double salary = Convert.ToDouble(Console.ReadLine());
+
+            while (true)
+            {
+                Console.WriteLine("\n-------- EXPENSE TRACKER --------");
+                Console.WriteLine("1. Add Expense");
+                Console.WriteLine("2. Delete Expense");
+                Console.WriteLine("3. Display Expense");
+                Console.WriteLine("4. Show Total");
+                Console.WriteLine("5. Exit");
+
+                try
+                {
+                    Console.Write("Enter choice: ");
+                    int choice = Convert.ToInt32(Console.ReadLine());
+
+                    switch (choice)
+                    {
+                        case 1:
+                            expense.AddExpense();
+                            break;
+
+                        case 2:
+                            expense.DeleteExpense();
+                            break;
+
+                        case 3:
+                            expense.DisplayExpense();
+                            break;
+
+                        case 4:
+                            double total = expense.GetTotalExpense();
+                            double remaining = salary - total;
+
+                            Console.WriteLine("\nSalary: " + salary);
+                            Console.WriteLine("Total Expenses: " + total);
+                            Console.WriteLine("Remaining Salary: " + remaining);
+                            break;
+
+                        case 5:
+                            Console.WriteLine("Program ended");
+                            Console.ReadKey();
+                            return;
+
+                        default:
+                            Console.WriteLine("Invalid choice");
+                            break;
+                    }
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Please enter a valid number");
+                }
+            }
+        }
+    }
+}
